@@ -1,6 +1,7 @@
 {
-  "name": "@lo_ouiiz/lib-test",
+  "name": "@lo-ouiiz/lib-test",
   "version": "0.1.0",
+  "license": "MIT",
   "exports": "./mod.ts",
   "lint": {
     "rules": {
