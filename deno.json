@@ -1,0 +1,10 @@
+{
+  "name": "@lo_ouiiz/lib-test",
+  "version": "0.1.0",
+  "exports": "./mod.ts",
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  }
+}
