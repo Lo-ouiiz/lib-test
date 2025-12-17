@@ -1,3 +1,24 @@
+/**
+ * lib-test: Minimal testing framework for Deno and JS runtimes.
+ *
+ * Provides:
+ * - describe(name, fn): group tests
+ * - test(name, fn): define a test
+ * - expect(value).toBe(expected): assertions
+ * - run(): execute all registered tests
+ *
+ * ## Example
+ * 'import { describe, test, expect, run } from "jsr:@lo-ouiiz/lib-test";'
+ *
+ * 'describe("Arithmetic", () => {'
+ * '  test("addition", () => {'
+ * '    expect(2 + 2).toBe(4);'
+ * '  });'
+ * '});'
+ *
+ * 'run();'
+ */
+
 type TestCase = {
   name: string;
   testFunction: () => void;
@@ -15,6 +36,11 @@ type Matcher = {
 const suites: TestSuite[] = [];
 let currentSuite: TestSuite | null = null;
 
+/**
+ * Groups related tests into a suite.
+ * @param name - Name of the test suite
+ * @param testFunction - Function containing the tests
+ */
 export function describe(name: string, testFunction: () => void): void {
   const suite: TestSuite = { name, tests: [] };
   suites.push(suite);
@@ -27,6 +53,11 @@ export function describe(name: string, testFunction: () => void): void {
   currentSuite = previousSuite;
 }
 
+/**
+ * Defines a single test case inside a suite.
+ * @param name - Test case name
+ * @param testFunction - Implementation of the test
+ */
 export function test(name: string, testFunction: () => void): void {
   if (!currentSuite) {
     throw new Error("test() must be called inside describe()");
@@ -35,6 +66,11 @@ export function test(name: string, testFunction: () => void): void {
   currentSuite.tests.push({ name, testFunction });
 }
 
+/**
+ * Creates an assertion object for a value.
+ * @param received - Value to assert
+ * @returns A matcher object with assertion methods
+ */
 export function expect(received: unknown): Matcher {
   return {
     toBe(expected: unknown): void {
@@ -47,6 +83,10 @@ export function expect(received: unknown): Matcher {
   };
 }
 
+/**
+ * Runs all registered test suites and prints results.
+ * Throws an error if any test fails.
+ */
 export function run(): void {
   let passed = 0;
   let failed = 0;
