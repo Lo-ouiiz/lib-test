@@ -8,6 +8,10 @@ type TestSuite = {
   tests: TestCase[];
 };
 
+type Matcher = {
+  toBe(expected: unknown): void;
+};
+
 const suites: TestSuite[] = [];
 let currentSuite: TestSuite | null = null;
 
@@ -31,7 +35,7 @@ export function test(name: string, testFunction: () => void): void {
   currentSuite.tests.push({ name, testFunction });
 }
 
-export function expect(received: unknown) {
+export function expect(received: unknown): Matcher {
   return {
     toBe(expected: unknown): void {
       if (!Object.is(received, expected)) {
